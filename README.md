@@ -176,8 +176,7 @@ mysql -u root -p -e "CREATE DATABASE shopeasy CHARACTER SET utf8mb4 COLLATE utf8
 git clone <your-repo-url> shopeasy
 cd shopeasy
 
-cp backend/.env.example backend/.env     # then edit DB_USER, DB_PASS and JWT_SECRET
-cp frontend/.env.example frontend/.env
+# backend/.env and frontend/.env are already included. Edit DB_USER / DB_PASS in backend/.env if your MySQL login is not root with no password.
 
 npm run install:all                      # installs backend and frontend packages
 npm run seed                             # admin, brands, categories, 10 products
@@ -219,8 +218,7 @@ behind npm, so the same `npm run ...` commands work in PowerShell, `cmd` and bas
 
    git clone <your-repo-url> shopeasy
    cd shopeasy
-   Copy-Item backend\.env.example backend\.env       # then edit DB_USER, DB_PASS, JWT_SECRET
-   Copy-Item frontend\.env.example frontend\.env
+   # backend\.env and frontend\.env are already included. Edit DB_USER / DB_PASS in backend\.env if needed.
 
    npm run install:all
    npm run seed
@@ -255,7 +253,10 @@ behind npm, so the same `npm run ...` commands work in PowerShell, `cmd` and bas
 |---|---|---|
 | `VITE_API_URL` | `http://localhost:5000/api` | Backend base URL. Image URLs are built from its origin. |
 
-`.env` files are git-ignored; only the `.env.example` templates are committed.
+Ready-to-run `.env` files are committed for this assessment, so you can skip the "copy the template"
+step. The only thing you may need to change is `DB_USER` / `DB_PASS` in `backend/.env` (they default
+to `root` with an empty password: use your own local MySQL login). `JWT_SECRET` is a demo value;
+use a long random string anywhere real.
 
 ## Demo accounts and the admin dashboard
 
@@ -455,7 +456,7 @@ These are **scope decisions**, not defects.
 - **`sequelize.sync()` never alters existing tables.** After a model change, update the table by
   hand or recreate the database. A migration tool would replace this in production.
 - **No UI to manage user roles.** Promote a user with the SQL shown above.
-- **Secrets never live in the repository.** `backend/.env` and `frontend/.env` are git-ignored.
+- **Demo settings only.** The committed `.env` files hold demo values (no real password). For a real deployment, keep `.env` out of git and use a random `JWT_SECRET`.
   The demo admin password is public by design: change it or do not seed in any real environment.
 
 ## Troubleshooting
